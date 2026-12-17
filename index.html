@@ -1,4 +1,3 @@
-html
 <!DOCTYPE html>
 <html lang="bg">
 <head>
@@ -83,7 +82,6 @@ html
     const statusText = document.getElementById("status");
     const songTitleText = document.getElementById("song-title");
 
-    // Поправя Dropbox линковете за Safari/iOS
     function fixDropboxUrlForIOS(url) {
         let cleanUrl = url.replace(/^http:\/\//i, 'https://');
         cleanUrl = cleanUrl.replace('https://dropbox.com', 'https://dropboxusercontent.com');
@@ -92,22 +90,19 @@ html
         return cleanUrl;
     }
 
-    // Извлича и изчиства името на песента от линка
     function extractSongName(url) {
         try {
             const urlObj = new URL(url);
             const pathParts = urlObj.pathname.split('/');
             let fileName = decodeURIComponent(pathParts[pathParts.length - 1]);
             
-            // Премахва .mp3 и излишни технически суфикси
             fileName = fileName.replace(/\.mp3$/i, '')
                                .replace(/\.vob_x264_\d+/i, '')
                                .replace(/Official[-_ ]?(Music[-_ ]?)?Video([-_ ]?HD)?/gi, '')
                                .replace(/Yeni[-_ ]?Video[-_ ]?Klip/gi, '')
                                .replace(/NSFW[-_ ]?MUSIC[-_ ]?VID/gi, '')
-                               .replace(/^\d+\.\s*[-_]?/, ''); // Премахва номерацията в началото (напр. "054.-")
+                               .replace(/^\d+\.\s*[-_]?/, '');
             
-            // Заменя тирета и долни черти с интервали и чисти двойните интервали
             fileName = fileName.replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
             return fileName || "Неизвестна песен";
         } catch (e) {
@@ -115,7 +110,6 @@ html
         }
     }
 
-    // Обновява информацията на заключения екран на iPhone (Lock Screen / Control Center)
     function updateMediaSession(title) {
         if ('mediaSession' in navigator) {
             navigator.mediaSession.metadata = new MediaMetadata({
